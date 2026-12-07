@@ -1,8 +1,22 @@
 # 😷 Real-Time Face Mask Detection System
 
-A deep learning-based real-time face mask detection system built with **MobileNetV2** and **OpenCV**. The model classifies faces in live video as either *with mask* or *without mask* with high accuracy.
+**Use a webcam to see how a trained MobileNetV2 classifier labels faces in real time.**
 
----
+[Set up the detector](#-getting-started) · [Model results](#-model-performance) · [Webcam pipeline](#-real-time-detection-details)
+
+## Workflow
+
+```mermaid
+flowchart LR
+    A["Read webcam frame"] --> B["Find faces with a Haar cascade"]
+    B --> C["Resize and normalize each face"]
+    C --> D["Classify with MobileNetV2"]
+    D --> E["Display label above the confidence cutoff"]
+```
+
+## Example walkthrough
+
+After training the model, start the webcam demo. A visible face can receive a green box for **with mask** or a red box for **without mask**. The demo displays labels above its 70% confidence threshold. Press **q** to exit. The documented validation accuracy of 96.94% comes from the dataset evaluation.
 
 ## 📊 Model Performance
 
